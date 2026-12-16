@@ -142,7 +142,7 @@ Upload a street photo and the app shows the **nearest town**, the coordinates, a
 ### Option B: Local machine 
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/photo-geolocation.git
+git clone https://github.com/TanyaNarangweb/photo-geolocation.git
 cd photo-geolocation
 pip install -r requirements.txt
 
