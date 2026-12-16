@@ -126,8 +126,7 @@ Upload a street photo and the app shows the **nearest town**, the coordinates, a
 
 **Example:** a road beside the Kerala backwaters (coconut palms, flat water, a narrow road) was placed at **Chalakudi, Kerala, India**, the right state and only about **100 km** off, with 30% confidence in the top cell.
 
-![Demo: a Kerala backwaters photo placed in Kerala, India](results/demo.png)
-
+![Demo: a Kerala backwaters photo placed in Kerala, India](results/Demo.jpg)
 ---
 
 ## 🚀 Quick start
