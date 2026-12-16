@@ -1,0 +1,23 @@
+# Dataset, features and model weights are large - never commit them
+data/
+*.npy
+*.npz
+*.pt
+*.zip
+
+# Keep the small result files (metrics + plots) so the README can show them,
+# but not the per-image predictions
+results/predictions.csv
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# Gradio / OS
+flagged/
+.gradio/
+.DS_Store
