@@ -9,7 +9,7 @@
 [![CLIP](https://img.shields.io/badge/Model-CLIP%20ViT--L%2F14-412991)](https://huggingface.co/openai/clip-vit-large-patch14)
 [![Dataset](https://img.shields.io/badge/Data-OpenStreetView--5M-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/datasets/osv5m/osv5m)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR-USERNAME/photo-geolocation/blob/main/notebooks/run_in_colab.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/TanyaNarangweb/photo-geolocation/blob/main/notebooks/run_in_colab.ipynb)
 
 *Upload a photo → get the nearest town, coordinates, and a world map of the model's best guesses.*
 
