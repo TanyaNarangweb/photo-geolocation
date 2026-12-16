@@ -210,7 +210,7 @@ photo-geolocation/
 
 ## 📜 Data, license & citation
 
-- **Data:** [OpenStreetView-5M](https://huggingface.co/datasets/osv5m/osv5m), CC BY-SA 4.0, built from Mapillary imagery. **The dataset is not included in this repo.** The scripts download it from Hugging Face.
+- **Data:** [OpenStreetView-5M](https://huggingface.co/datasets/osv5m/osv5m), CC BY-SA 4.0, built from Mapillary imagery. **The dataset is not included in this repository.** The scripts download it from Hugging Face.
 
 ```bibtex
 @inproceedings{osv5m,
