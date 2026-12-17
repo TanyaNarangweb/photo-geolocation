@@ -66,12 +66,12 @@
 ## 📊 Results
 
 > Trained on **50,000** images (1 of 98 training shards, 190 countries) · tested on **2,000** OSV-5M test images (158 countries) · CLIP ViT-L/14 · 1,000 cells ·
+>  20 epochs
 
 Reproduce with:
 ```bash
 python download_subset.py --train-shards 1 --test-shards 1 --max-test 2000
 ```
->  20 epochs
 
 | Method | Median error ↓ | Mean error ↓ | Geoscore ↑ | Country ↑ | ≤ 25 km ↑ | ≤ 200 km ↑ | ≤ 750 km ↑ | ≤ 2500 km ↑ |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
