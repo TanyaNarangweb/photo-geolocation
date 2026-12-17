@@ -37,7 +37,7 @@ _PAGE = """<!DOCTYPE html>
 <button id="replay">&#8635; Replay</button>
 <div id="err">The 3D globe needs WebGL and internet access to load.<br>The coordinates and Google Maps link above still work.</div>
 <script type="module">
-import * as THREE from "__CDN__/three@0.170.0/build/three.module.min.js";
+import * as THREE from "__CDN__/three@0.174.0/build/three.module.min.js";
 const DATA = __DATA__;
 const CLOUDS = "__CDN__/globe.gl@2.41.4/example/clouds/clouds.png";
 const IMG = "__IMG__";
@@ -49,7 +49,9 @@ const replayBtn = document.getElementById('replay');
 if (typeof Globe === 'undefined') {
   document.getElementById('err').style.display = 'flex';
 } else {
+    let globeReady = false, startShow = null;
   const world = Globe()(el)
+    .onGlobeReady(() => { globeReady = true; if (startShow) startShow(); })
     .globeImageUrl(IMG + '/earth-blue-marble.jpg')
     .bumpImageUrl(IMG + '/earth-topology.png')
     .backgroundImageUrl(IMG + '/night-sky.png')
@@ -208,6 +210,8 @@ if (typeof Globe === 'undefined') {
       const viewLat = Math.max(-85, Math.min(85, T.lat - DATA.tilt));
       world.pointOfView({ lat: viewLat, lng: T.lng, altitude: DATA.zoom }, 2600);
       await sleep(2700);
+            // If the browser paused the animation (tab in background), jump to the final view.
+      world.pointOfView({ lat: viewLat, lng: T.lng, altitude: DATA.zoom }, 0);
 
       statusEl.textContent = '';
       hud.classList.add('show');
@@ -215,8 +219,10 @@ if (typeof Globe === 'undefined') {
     }
 
     replayBtn.addEventListener('click', fly);
-    // Wait briefly so the earth texture is in place before the show starts.
-    setTimeout(fly, 400);
+        // Start only once the Earth picture has loaded (slow on some connections).
+    statusEl.textContent = 'Loading the globe\\u2026';
+    startShow = () => setTimeout(fly, 400);
+    if (globeReady) startShow();
   }
 }
 </script>
