@@ -38,12 +38,14 @@ def main():
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--hidden", type=int, default=1024)
     ap.add_argument("--dropout", type=float, default=0.2)
-    ap.add_argument("--label-smoothing", type=float, default=0.1)
+        ap.add_argument("--label-smoothing", type=float, default=0.1,
+                    help="ignored when --geo-smoothing is used")
     ap.add_argument("--geo-smoothing", type=float, default=0.0, help="tau in km, 0 = off")
     ap.add_argument("--val-frac", type=float, default=0.05)
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
     torch.manual_seed(args.seed)
+    rng = np.random.default_rng(args.seed)
     device = "cuda" if torch.cuda.is_available() else "cpu"
 
     df = pd.read_csv(args.index, dtype={"id": str})
@@ -75,7 +77,7 @@ def main():
     best, history = float("inf"), []
     for epoch in range(1, args.epochs + 1):
         head.train()
-        perm = torch.tensor(np.random.permutation(tr), device=device)
+        perm = torch.tensor(rng.permutation(tr), device=device)
         total = 0.0
         for b in perm.split(args.batch_size):
             logits = head(Xt[b])
@@ -109,7 +111,7 @@ def main():
         print(f"epoch {epoch:2d} | loss {total / len(tr):.3f} | val cell acc {cell_acc:.3f} "
               f"| val median {med:,.0f} km{flag}")
 
-    with open(args.out.replace(".pt", "_history.json"), "w") as f:
+       with open(args.out.rsplit(".", 1)[0] + "_history.json", "w") as f:
         json.dump(history, f, indent=2)
     print(f"Best val median error: {best:,.0f} km")
 
