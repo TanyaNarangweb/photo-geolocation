@@ -42,7 +42,6 @@
 
 ## 🧠 How it works
 
-## 🧠 How it works
 
 <div align="center">
 
