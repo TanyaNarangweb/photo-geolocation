@@ -1,4 +1,4 @@
-"""Gradio demo: upload a street photo, get a guessed location on a map.
+"""Gradio demo: upload a street photo, get a guessed location on a 3D globe.
 
   python app.py            # local
   python app.py --share    # public link (handy in Colab)
@@ -8,11 +8,11 @@ import argparse
 import gradio as gr
 import numpy as np
 import pandas as pd
-import plotly.graph_objects as go
 import torch
 from sklearn.neighbors import BallTree
 
 from clip_utils import DEFAULT_MODEL, embed_pixels, load_clip
+from globe_view import globe_html
 from model import decode, load_head
 
 ap = argparse.ArgumentParser()
@@ -48,7 +48,7 @@ def place_name(lat, lon, fallback_cc):
 
 def predict(image):
     if image is None:
-        return "Upload a photo first.", None
+        return "Upload a photo first.", globe_html()
     px = processor(images=image.convert("RGB"), return_tensors="pt")["pixel_values"]
     with torch.no_grad():
         probs = head(embed_pixels(clip, px, device)).softmax(1).cpu().numpy()
@@ -58,15 +58,8 @@ def predict(image):
     country = train["country"].iloc[nn[0, 0]]
 
     top = np.argsort(-probs[0])[:5]
-    fig = go.Figure()
-    fig.add_trace(go.Scattergeo(
-        lat=cells["centroids_lat"][top], lon=cells["centroids_lon"][top], mode="markers",
-        marker=dict(size=8 + 40 * probs[0, top], color="orange", opacity=0.7),
-        text=[f"cell {c}: {100 * probs[0, c]:.1f}%" for c in top], name="top-5 cells"))
-    fig.add_trace(go.Scattergeo(lat=[lat], lon=[lon], mode="markers",
-                                marker=dict(size=14, color="red", symbol="star"), name="guess"))
-    fig.update_layout(geo=dict(projection_type="natural earth", showcountries=True),
-                      margin=dict(l=0, r=0, t=0, b=0), height=420)
+    cand = [{"lat": float(cells["centroids_lat"][c]), "lng": float(cells["centroids_lon"][c]),
+             "p": float(probs[0, c])} for c in top]
 
     place = place_name(lat, lon, country)
     md = (f"### 📍 {place}\n\n"
@@ -75,12 +68,14 @@ def predict(image):
           f"[Open in Google Maps](https://www.google.com/maps?q={lat},{lon})\n\n"
           f"Top cell confidence: {100 * probs[0, top[0]]:.1f}%. "
           "This is an estimate for exploration, not evidence of where a photo was taken.")
-    return md, fig
+    globe = globe_html(lat, lon, place=place, cells=cand)
+    return md, globe
 
 
 demo = gr.Interface(
     fn=predict, inputs=gr.Image(type="pil", label="Street-level photo"),
-    outputs=[gr.Markdown(), gr.Plot(label="Where the model thinks it is")],
+    outputs=[gr.Markdown(),
+             gr.HTML(value=globe_html(), label="Where the model thinks it is")],
     title="Where was this photo taken?",
     description="Frozen CLIP features + a geocell classifier trained on OpenStreetView-5M.",
     flagging_mode="never")

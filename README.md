@@ -34,7 +34,7 @@
 - 🌐 **Worldwide:** trained on street photos from **190 countries**
 - ⚡ **Runs on a free GPU:** the CLIP encoder is frozen and features are cached, so training takes minutes
 - 🎯 **Half of all guesses within ~760 km**, with the right country picked **~51%** of the time (out of ~190)
-- 🗺️ **Interactive demo** with place names, a Google Maps link and a world map
+- 🌍 **Interactive demo** with place names, a Google Maps link and a 3D Earth globe that spins and zooms to the guess
 - 🔬 **Honest evaluation:** an official held-out test set, a nearest-neighbour baseline, and an error analysis
 - ✅ **Self-test** that checks the whole pipeline without a GPU, dataset or internet
 
@@ -121,7 +121,7 @@ For context, see the benchmarks in the [OSV-5M paper](https://arxiv.org/abs/2404
 python app.py --share
 ```
 
-Upload a street photo and the app shows the **nearest town**, the coordinates, a **Google Maps link**, and a **world map** with the top-5 candidate cells.
+Upload a street photo and the app shows the **nearest town**, the coordinates, a **Google Maps link**, and a **3D Earth globe** (clouds, terrain, atmosphere) that spins, flies to the guess and zooms in, with the top-5 candidate cells marked. Press **Replay** to watch it again. The globe loads its textures from a CDN, so the browser needs internet access.
 
 **Example:** a road beside the Kerala backwaters (coconut palms, flat water, a narrow road) was placed at **Chalakudi, Kerala, India**, the right state and only about **100 km** off, with 30% confidence in the top cell.
 
@@ -178,7 +178,8 @@ photo-geolocation/
 ├── make_cells.py          # k-means on the globe → geographic cells
 ├── train_head.py          # Train the MLP head (location-grouped validation)
 ├── evaluate.py            # Metrics, country confusions, plots → results/
-├── app.py                 # Gradio demo with map and place names
+├── app.py                 # Gradio demo with globe and place names
+├── globe_view.py          # 3D Earth globe (globe.gl) used by the demo
 ├── model.py               # Head architecture + cell → coordinate decoding
 ├── geo_utils.py           # Haversine distance, sphere conversions, Geoscore
 ├── clip_utils.py          # Load CLIP and embed images

@@ -8,6 +8,5 @@ pillow
 tqdm
 matplotlib
 gradio>=5.0
-plotly
 reverse_geocoder
 pycountry
