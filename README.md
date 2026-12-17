@@ -24,6 +24,7 @@
 - [Demo](#-demo)
 - [Quick start](#-quick-start)
 - [Project structure](#-project-structure)
+- [Design choices](#%EF%B8%8F-design-choices)
 - [Limitations & responsible use](#%EF%B8%8F-limitations--responsible-use)
 - [Data, license & citation](#-data-license--citation)
 
@@ -36,7 +37,7 @@
 - 🎯 **Half of all guesses within ~760 km**, with the right country picked **~51%** of the time (out of ~190)
 - 🌍 **Interactive demo** with place names, a Google Maps link and a 3D Earth globe that spins and zooms to the guess
 - 🔬 **Honest evaluation:** an official held-out test set, a nearest-neighbour baseline, and an error analysis
-- ✅ **Self-test** that checks the whole pipeline without a GPU, dataset or internet
+- ✅ **Self-test** that checks cell building, training and evaluation on fake data, without a GPU, dataset or internet
 
 ---
 
@@ -64,7 +65,13 @@
 
 ## 📊 Results
 
-> Trained on **50,000** images (1 of 98 training shards, 190 countries) · tested on **2,000** OSV-5M test images (158 countries) · CLIP ViT-L/14 · 1,000 cells · 20 epochs
+> Trained on **50,000** images (1 of 98 training shards, 190 countries) · tested on **2,000** OSV-5M test images (158 countries) · CLIP ViT-L/14 · 1,000 cells ·
+
+Reproduce with:
+```bash
+python download_subset.py --train-shards 1 --test-shards 1 --max-test 2000
+```
+>  20 epochs
 
 | Method | Median error ↓ | Mean error ↓ | Geoscore ↑ | Country ↑ | ≤ 25 km ↑ | ≤ 200 km ↑ | ≤ 750 km ↑ | ≤ 2500 km ↑ |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -105,7 +112,7 @@
 | 🇰🇿 Kazakhstan | 🇰🇬 Kyrgyzstan | 10 | Neighbours with similar steppe and mountains |
 | 🇨🇳 China | 🇹🇼 Taiwan | 9 | Similar script on signs |
 
-Most mistakes are between **neighbours** or regions with **few training photos**. Full list: [`results/country_confusions.csv`](results/country_confusions.csv).
+Most mistakes are between **neighbours** or regions with **few training photos**.
 
 <!-- After adding results/error_map.png, uncomment the next line -->
 <!-- ![Error map](results/error_map.png) -->
@@ -125,6 +132,7 @@ Upload a street photo and the app shows the **nearest town**, the coordinates, a
 **Example:** a road beside the Kerala backwaters (coconut palms, flat water, a narrow road) was placed at **Chalakudi, Kerala, India**, the right state and only about **100 km** off, with 30% confidence in the top cell.
 
 ![Demo: a Kerala backwaters photo placed in Kerala, India](results/Demo.jpg)
+
 ---
 
 ## 🚀 Quick start
